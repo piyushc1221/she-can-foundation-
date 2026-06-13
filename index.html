@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="She Can Foundation is a non-profit NGO dedicated to empowering women, sponsoring girls' education, providing tech and trade skill development, and fostering community impact.">
+  <meta name="color-scheme" content="light dark">
+  <title>She Can Foundation | Empowering Women, Transforming Communities</title>
+  
+  <!-- Prevent FOUC (Flash of Unstyled Content) by setting theme early -->
+  <script>
+    {
+      const colorScheme = localStorage.getItem('color-scheme');
+      if (colorScheme) {
+        document.documentElement.setAttribute('data-theme', colorScheme);
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor-dot"></div>
+  <div class="custom-cursor-ring"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loader-logo">She Can</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="She Can Foundation Home">
+        <i data-lucide="sparkles"></i>
+        <span>She Can</span>
+      </a>
+      
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#impact" class="nav-link">Our Impact</a></li>
+          <li><a href="#programs" class="nav-link">Programs</a></li>
+          <li><a href="#gallery" class="nav-link">Gallery</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+          <i data-lucide="moon" class="moon-icon"></i>
+          <i data-lucide="sun" class="sun-icon"></i>
+        </button>
+        <button class="btn btn-primary trigger-donate" aria-label="Donate to She Can Foundation">Donate</button>
+        <button class="hamburger" id="hamburger-menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section id="hero" class="hero" aria-label="Introduction">
+      <canvas id="hero-canvas"></canvas>
+      <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+      </div>
+      
+      <div class="hero-container">
+        <div class="hero-content reveal">
+          <div class="hero-tag">
+            <i data-lucide="award"></i>
+            <span>Accredited Global NGO Partner</span>
+          </div>
+          <h1 class="hero-title">Empowering Women, <span class="text-gradient">Transforming</span> Communities.</h1>
+          <p class="hero-desc">We foster growth, education, and vocational independence for women and young girls, building communities where equality and success go hand in hand.</p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary trigger-volunteer">Join Us</button>
+            <a href="#about" class="btn btn-secondary">Learn More</a>
+          </div>
+        </div>
+
+        <div class="hero-image-wrapper reveal-scale stagger-1">
+          <div class="hero-img-backdrop"></div>
+          <div class="hero-img-card">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="Smiling women leaders collaborating at She Can Foundation center">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ABOUT SECTION
+         ========================================== -->
+    <section id="about" class="about">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Who We Are</span>
+        <h2 class="section-title">Enabling Equity and Opportunity</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-cards-container">
+          <div class="glass-card about-card reveal-left">
+            <div class="about-card-icon">
+              <i data-lucide="target"></i>
+            </div>
+            <div>
+              <h3 class="about-card-title">Our Mission</h3>
+              <p class="about-card-desc">To provide women and young girls with the tools, knowledge, and support networks needed to break systemic cycles of poverty, achieve autonomy, and uplift their families.</p>
+            </div>
+          </div>
+
+          <div class="glass-card about-card reveal-left stagger-1">
+            <div class="about-card-icon">
+              <i data-lucide="eye"></i>
+            </div>
+            <div>
+              <h3 class="about-card-title">Our Vision</h3>
+              <p class="about-card-desc">A world where women enjoy absolute social, economic, and political equality, leading communities with confidence and crafting their own futures.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-right stagger-2">
+          <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 20px; font-weight: 700;">Making a Tangible Difference</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 24px;">Through local outreach chapters, structured mentoring bootcamps, and business micro-grants, we have built a powerful infrastructure that turns potential into leadership.</p>
+          
+          <div class="stats-grid">
+            <div class="glass-card stat-item">
+              <div class="stat-number" data-target="10000" data-suffix="+">0</div>
+              <div class="stat-label">Lives Impacted</div>
+            </div>
+            <div class="glass-card stat-item">
+              <div class="stat-number" data-target="500" data-suffix="+">0</div>
+              <div class="stat-label">Volunteers</div>
+            </div>
+            <div class="glass-card stat-item">
+              <div class="stat-number" data-target="100" data-suffix="+">0</div>
+              <div class="stat-label">Programs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         OUR IMPACT SECTION & DASHBOARD
+         ========================================== -->
+    <section id="impact" class="impact">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Our Journey</span>
+        <h2 class="section-title">Milestones of Progress</h2>
+      </div>
+
+      <div class="impact-container">
+        <!-- Milestone Timeline -->
+        <div class="timeline reveal-left">
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="glass-card timeline-content">
+              <span class="timeline-year">2021</span>
+              <h3 class="timeline-title">Foundation Launched</h3>
+              <p class="timeline-desc">She Can was created by a small circle of social advocates, funding initial education modules for 150 girls.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="glass-card timeline-content">
+              <span class="timeline-year">2023</span>
+              <h3 class="timeline-title">Vocational Hub Established</h3>
+              <p class="timeline-desc">Launched our first state-of-the-art trade incubator center, providing digital literacy and professional coding tracks.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="glass-card timeline-content">
+              <span class="timeline-year">2025</span>
+              <h3 class="timeline-title">Global Impact Chapter</h3>
+              <p class="timeline-desc">Scaled programs internationally, partnering with multi-national donors to reach over 10,000 active members.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Dashboard -->
+        <div class="glass-card dashboard-card reveal-right stagger-1">
+          <h3 class="dashboard-title">Program Allocations</h3>
+          
+          <div class="chart-container">
+            <div class="chart-bar-wrapper">
+              <div class="chart-bar-info">
+                <span>Skill Training Courses</span>
+                <span>45%</span>
+              </div>
+              <div class="chart-bar-track">
+                <div class="chart-bar-fill" data-width="45%"></div>
+              </div>
+            </div>
+
+            <div class="chart-bar-wrapper">
+              <div class="chart-bar-info">
+                <span>Education Scholarships</span>
+                <span>35%</span>
+              </div>
+              <div class="chart-bar-track">
+                <div class="chart-bar-fill" data-width="35%"></div>
+              </div>
+            </div>
+
+            <div class="chart-bar-wrapper">
+              <div class="chart-bar-info">
+                <span>Community Outreaches</span>
+                <span>12%</span>
+              </div>
+              <div class="chart-bar-track">
+                <div class="chart-bar-fill" data-width="12%"></div>
+              </div>
+            </div>
+
+            <div class="chart-bar-wrapper">
+              <div class="chart-bar-info">
+                <span>Operational Support</span>
+                <span>8%</span>
+              </div>
+              <div class="chart-bar-track">
+                <div class="chart-bar-fill" data-width="8%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-footer-stats">
+            <div class="mini-stat">
+              <div class="mini-stat-circle">
+                <i data-lucide="globe"></i>
+              </div>
+              <div>
+                <div class="mini-stat-val">12</div>
+                <div class="mini-stat-lbl">Active Countries</div>
+              </div>
+            </div>
+
+            <div class="mini-stat">
+              <div class="mini-stat-circle">
+                <i data-lucide="briefcase"></i>
+              </div>
+              <div>
+                <div class="mini-stat-val">84%</div>
+                <div class="mini-stat-lbl">Employment Rate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PROGRAMS SECTION
+         ========================================== -->
+    <section id="programs" class="programs">
+      <div class="section-header reveal">
+        <span class="section-subtitle">What We Do</span>
+        <h2 class="section-title">Focused Empowerment Paths</h2>
+      </div>
+
+      <div class="programs-grid">
+        <div class="glass-card program-card reveal-scale">
+          <div class="program-icon">
+            <i data-lucide="users"></i>
+          </div>
+          <h3 class="program-title">Women Empowerment</h3>
+          <p class="program-desc">Legal literacy workshops, mental wellness bootcamps, and leadership seminars that prepare women to confidently step into public offices and boardrooms.</p>
+          <a href="#contact" class="program-link">Learn More <i data-lucide="arrow-right"></i></a>
+        </div>
+
+        <div class="glass-card program-card reveal-scale stagger-1">
+          <div class="program-icon">
+            <i data-lucide="graduation-cap"></i>
+          </div>
+          <h3 class="program-title">Education Support</h3>
+          <p class="program-desc">Sponsorship setups for young girls in secondary schooling, academic mentoring, tuition programs, and STEM research scholarships.</p>
+          <a href="#contact" class="program-link">Learn More <i data-lucide="arrow-right"></i></a>
+        </div>
+
+        <div class="glass-card program-card reveal-scale stagger-2">
+          <div class="program-icon">
+            <i data-lucide="code"></i>
+          </div>
+          <h3 class="program-title">Skill Development</h3>
+          <p class="program-desc">Comprehensive vocational training tracks in front-end development, graphic design, textile crafting, and small-scale business planning.</p>
+          <a href="#contact" class="program-link">Learn More <i data-lucide="arrow-right"></i></a>
+        </div>
+
+        <div class="glass-card program-card reveal-scale stagger-3">
+          <div class="program-icon">
+            <i data-lucide="heart-handshake"></i>
+          </div>
+          <h3 class="program-title">Community Outreach</h3>
+          <p class="program-desc">Direct medical checkup camps, sanitary pad distribution networks, clean water setups, and disaster aid support in marginalized communities.</p>
+          <a href="#contact" class="program-link">Learn More <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VOLUNTEER BANNER SECTION
+         ========================================== -->
+    <section class="volunteer">
+      <div class="bg-shapes">
+        <div class="v-shape v-shape-1"></div>
+        <div class="v-shape v-shape-2"></div>
+      </div>
+      <div class="glass-card volunteer-banner reveal-scale">
+        <div class="volunteer-content">
+          <h2 class="volunteer-title">Be the Catalyst for Change</h2>
+          <p class="volunteer-desc">Your time, support, and partnership can build the bridge between ambition and opportunity. Join our family today and start empowering lives.</p>
+        </div>
+        <div class="volunteer-actions">
+          <button class="btn btn-primary trigger-volunteer">Join as Volunteer</button>
+          <button class="btn btn-secondary trigger-volunteer">Become a Partner</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SUCCESS STORIES SECTION
+         ========================================== -->
+    <section id="testimonials" class="testimonials">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Testimonials</span>
+        <h2 class="section-title">Stories of Transformation</h2>
+      </div>
+
+      <div class="slider-wrapper reveal-scale">
+        <div class="testimonial-slider">
+          <div class="testimonial-slide">
+            <i data-lucide="quote" class="quote-icon"></i>
+            <p class="testimonial-text">"Before joining the tech program, I couldn't write a single line of HTML. Today, I work as an junior software engineer at a global firm, funding my younger sister's higher education."</p>
+            <div class="testimonial-author-wrapper">
+              <div class="testimonial-avatar">
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=200" alt="Farah A., Software Engineer graduate of She Can Foundation">
+              </div>
+              <h4 class="testimonial-name">Farah Aminu</h4>
+              <span class="testimonial-role">Tech Academy Graduate</span>
+            </div>
+          </div>
+
+          <div class="testimonial-slide">
+            <i data-lucide="quote" class="quote-icon"></i>
+            <p class="testimonial-text">"The entrepreneurship workshops taught me business accounting, marketing, and scaling logic. My clothing boutique now employs three other women from my local community."</p>
+            <div class="testimonial-author-wrapper">
+              <div class="testimonial-avatar">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200" alt="Elena R., Boutique Owner graduate of She Can Foundation">
+              </div>
+              <h4 class="testimonial-name">Elena Rostova</h4>
+              <span class="testimonial-role">Micro-Grant Recipient</span>
+            </div>
+          </div>
+
+          <div class="testimonial-slide">
+            <i data-lucide="quote" class="quote-icon"></i>
+            <p class="testimonial-text">"Empowerment isn't just about jobs, it's about dignity. The advocacy and support circles here rebuilt my self-worth when I had nowhere to turn. Now, I mentor new members."</p>
+            <div class="testimonial-author-wrapper">
+              <div class="testimonial-avatar">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=200" alt="Zahra K., Peer Mentor at She Can Foundation">
+              </div>
+              <h4 class="testimonial-name">Zahra Khan</h4>
+              <span class="testimonial-role">Peer Community Mentor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-dots"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         IMAGE GALLERY SECTION
+         ========================================== -->
+    <section id="gallery" class="gallery">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Our Moments</span>
+        <h2 class="section-title">Impact in Action</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal-scale">
+          <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&q=80&w=600" alt="Women training coding skills in Tech Academy">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i data-lucide="zoom-in"></i></div>
+            <span class="gallery-overlay-category">Skill Training</span>
+            <h3 class="gallery-overlay-title">Tech Bootcamps</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal-scale stagger-1">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=600" alt="Mentors collaborating with young women in a meeting room">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i data-lucide="zoom-in"></i></div>
+            <span class="gallery-overlay-category">Mentorship</span>
+            <h3 class="gallery-overlay-title">Leadership Forums</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal-scale stagger-2">
+          <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&q=80&w=600" alt="School teacher lecturing girls in class">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i data-lucide="zoom-in"></i></div>
+            <span class="gallery-overlay-category">Education</span>
+            <h3 class="gallery-overlay-title">Secondary Education</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal-scale">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=600" alt="Aid distribution to communities">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i data-lucide="zoom-in"></i></div>
+            <span class="gallery-overlay-category">Outreach</span>
+            <h3 class="gallery-overlay-title">Resource Distribution</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal-scale stagger-1">
+          <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=600" alt="Women analyzing project charts on table">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i data-lucide="zoom-in"></i></div>
+            <span class="gallery-overlay-category">Mentorship</span>
+            <h3 class="gallery-overlay-title">Business Incubators</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal-scale stagger-2">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=600" alt="Women graduates celebrating together">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i data-lucide="zoom-in"></i></div>
+            <span class="gallery-overlay-category">Empowerment</span>
+            <h3 class="gallery-overlay-title">Academy Graduation</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         INTERACTIVE SVG WORLD MAP SECTION
+         ========================================== -->
+    <section class="impact-map" aria-label="Global Impact Map">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Global Reach</span>
+        <h2 class="section-title">Our Spheres of Action</h2>
+      </div>
+
+      <div class="map-wrapper reveal-scale">
+        <div class="map-tooltip" id="map-tooltip" role="tooltip">
+          <div class="map-tooltip-title">Hub Name</div>
+          <div class="map-tooltip-desc">Action desc</div>
+          <div class="map-tooltip-stat">Impact numbers</div>
+        </div>
+
+        <svg class="map-svg-container" viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Simplified aesthetic representation of world landmasses -->
+          <!-- Americas -->
+          <path d="M120 100 C150 120, 160 160, 180 180 C200 200, 220 220, 240 250 C230 280, 250 320, 260 360 C270 400, 280 430, 290 460 C280 470, 260 480, 250 480 C230 450, 200 420, 210 380 C190 350, 160 330, 150 310 C140 290, 130 270, 110 260 C90 250, 80 230, 95 210 C110 190, 100 170, 80 160 C70 140, 75 110, 120 100 Z" fill="light-dark(#e2d5ed, #2b1f3d)" />
+          <!-- Africa -->
+          <path d="M420 230 C460 210, 500 220, 540 240 C570 260, 580 290, 570 320 C560 350, 550 380, 530 410 C510 430, 480 440, 460 420 C450 400, 440 370, 430 350 C410 340, 390 310, 395 280 C400 250, 410 240, 420 230 Z" fill="light-dark(#e2d5ed, #2b1f3d)" />
+          <!-- Eurasia -->
+          <path d="M400 110 C440 100, 500 90, 580 95 C660 100, 720 105, 780 110 C840 115, 890 130, 920 160 C900 180, 850 170, 830 190 C810 210, 820 230, 790 250 C760 270, 720 260, 680 280 C640 300, 600 280, 570 260 C530 250, 480 260, 450 240 C420 210, 380 180, 400 110 Z" fill="light-dark(#e2d5ed, #2b1f3d)" />
+          <!-- Australia -->
+          <path d="M800 370 C830 350, 860 360, 880 380 C870 410, 840 420, 810 410 C790 400, 780 380, 800 370 Z" fill="light-dark(#e2d5ed, #2b1f3d)" />
+
+          <!-- Pulse Pins (interactive elements) -->
+          <!-- North America Pin -->
+          <g class="map-pin" data-hub="North American Chapter" data-desc="Fostering business mentoring & sponsorship resources" data-stat="1,200 Lives Impacted" transform="translate(180, 180)">
+            <circle r="15" class="pulse" />
+            <circle r="6" />
+          </g>
+
+          <!-- South America Pin -->
+          <g class="map-pin" data-hub="Latin America Hub" data-desc="Micro-grants and vocational leadership bootcamps" data-stat="2,400 Lives Impacted" transform="translate(250, 380)">
+            <circle r="15" class="pulse" />
+            <circle r="6" />
+          </g>
+
+          <!-- West Africa Pin -->
+          <g class="map-pin" data-hub="Sub-Saharan Hub" data-desc="Education scholarships and sanitary pad distributions" data-stat="4,800 Lives Impacted" transform="translate(450, 320)">
+            <circle r="15" class="pulse" />
+            <circle r="6" />
+          </g>
+
+          <!-- South Asia Pin -->
+          <g class="map-pin" data-hub="South Asia Chapter" data-desc="Incubators for coding academies & small-trade setups" data-stat="3,100 Lives Impacted" transform="translate(680, 240)">
+            <circle r="15" class="pulse" />
+            <circle r="6" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT SECTION
+         ========================================== -->
+    <section id="contact" class="contact">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Get in Touch</span>
+        <h2 class="section-title">Let's Open Conversations</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-panel reveal-left">
+          <h3 class="contact-info-title">Send Us a Message</h3>
+          <p class="contact-info-desc">Have questions about how we work, donation receipts, partnerships, or our next regional chapter? Feel free to contact our support lines.</p>
+          
+          <div class="contact-details">
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i data-lucide="mail"></i></div>
+              <div class="contact-detail-text">
+                <span class="contact-detail-lbl">Email</span>
+                <span class="contact-detail-val">hello@shecanfoundation.org</span>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i data-lucide="phone"></i></div>
+              <div class="contact-detail-text">
+                <span class="contact-detail-lbl">Phone</span>
+                <span class="contact-detail-val">+1 (555) 389-2041</span>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i data-lucide="map-pin"></i></div>
+              <div class="contact-detail-text">
+                <span class="contact-detail-lbl">HQ Location</span>
+                <span class="contact-detail-val">742 Glassmorphic Blvd, San Francisco, CA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="glass-card contact-form-panel reveal-right stagger-1" id="contact-form" novalidate>
+          <div class="form-group">
+            <input type="text" id="contact-name" class="form-input" placeholder=" " required>
+            <label for="contact-name" class="form-label">Full Name</label>
+            <div class="error-message" role="alert">Please enter your name.</div>
+          </div>
+
+          <div class="form-group">
+            <input type="email" id="contact-email" class="form-input" placeholder=" " required>
+            <label for="contact-email" class="form-label">Email Address</label>
+            <div class="error-message" role="alert">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group">
+            <textarea id="contact-message" class="form-input" placeholder=" " required></textarea>
+            <label for="contact-message" class="form-label">Your Message</label>
+            <div class="error-message" role="alert">Message must be at least 10 characters.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">She Can</div>
+        <p class="footer-desc">Supporting women's independent leadership globally. Sponsoring secondary education, fostering vocational IT structures, and creating local advocacy chapters.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a href="#" class="footer-social-link" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+          <a href="#" class="footer-social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" class="footer-social-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#hero" class="footer-link">Home</a></li>
+          <li><a href="#about" class="footer-link">About Us</a></li>
+          <li><a href="#impact" class="footer-link">Our Impact</a></li>
+          <li><a href="#programs" class="footer-link">Programs</a></li>
+          <li><a href="#gallery" class="footer-link">Gallery</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Get Involved</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link trigger-volunteer">Volunteer</a></li>
+          <li><a href="#" class="footer-link trigger-volunteer">Partner With Us</a></li>
+          <li><a href="#" class="footer-link trigger-donate">Make a Donation</a></li>
+          <li><a href="#contact" class="footer-link">Careers</a></li>
+          <li><a href="#contact" class="footer-link">Contact Support</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Newsletter</h4>
+        <p class="footer-newsletter-desc">Subscribe to stay updated on our impact numbers, success stories, and campaigns.</p>
+        <form class="footer-newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+          <input type="email" placeholder="Your Email Address" class="footer-newsletter-input" aria-label="Email Address for newsletter" required>
+          <button type="submit" class="btn btn-primary" aria-label="Subscribe"><i data-lucide="send"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">&copy; 2026 She Can Foundation. All rights reserved. Registered 501(c)(3) organization.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+
+    <!-- Scroll Back to Top Button -->
+    <a href="#" id="back-to-top" class="back-to-top" aria-label="Scroll back to top">
+      <i data-lucide="arrow-up"></i>
+    </a>
+  </footer>
+
+  <!-- ==========================================
+       MODAL DIALOGS
+       ========================================== -->
+
+  <!-- Donation Modal -->
+  <dialog id="donate-modal" closedby="any" aria-labelledby="don-modal-title">
+    <div class="modal-header">
+      <h3 id="don-modal-title" class="modal-title">Empower with a Donation</h3>
+      <button class="modal-close" aria-label="Close modal"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="donation-form" novalidate>
+        <div class="modal-field">
+          <span class="modal-field-lbl">Select Amount (USD)</span>
+          <div class="donation-grid">
+            <input type="radio" name="donation-amount" id="don-10" value="10" class="donation-option">
+            <label for="don-10" class="donation-option-lbl">$10</label>
+
+            <input type="radio" name="donation-amount" id="don-25" value="25" class="donation-option">
+            <label for="don-25" class="donation-option-lbl">$25</label>
+
+            <input type="radio" name="donation-amount" id="don-50" value="50" class="donation-option" checked>
+            <label for="don-50" class="donation-option-lbl">$50</label>
+
+            <input type="radio" name="donation-amount" id="don-100" value="100" class="donation-option">
+            <label for="don-100" class="donation-option-lbl">$100</label>
+          </div>
+        </div>
+
+        <div class="form-group modal-field">
+          <input type="number" id="don-custom-amount" class="form-input" placeholder=" ">
+          <label for="don-custom-amount" class="form-label">Or Custom Amount ($)</label>
+          <input type="radio" name="donation-amount" id="don-custom" value="custom" style="display:none;">
+        </div>
+
+        <div class="form-group modal-field">
+          <input type="text" id="don-name" class="form-input" placeholder=" " required>
+          <label for="don-name" class="form-label">Donor Name</label>
+          <div class="error-message" role="alert">Please enter your name.</div>
+        </div>
+
+        <div class="form-group modal-field">
+          <input type="email" id="don-email" class="form-input" placeholder=" " required>
+          <label for="don-email" class="form-label">Email Address</label>
+          <div class="error-message" role="alert">Please enter your email.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Proceed to Payment</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Volunteer Modal -->
+  <dialog id="volunteer-modal" closedby="any" aria-labelledby="vol-modal-title">
+    <div class="modal-header">
+      <h3 id="vol-modal-title" class="modal-title">Become an Advocate</h3>
+      <button class="modal-close" aria-label="Close modal"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="volunteer-form" novalidate>
+        <div class="form-group modal-field">
+          <input type="text" id="vol-name" class="form-input" placeholder=" " required>
+          <label for="vol-name" class="form-label">Full Name</label>
+          <div class="error-message" role="alert">Name is required.</div>
+        </div>
+
+        <div class="form-group modal-field">
+          <input type="email" id="vol-email" class="form-input" placeholder=" " required>
+          <label for="vol-email" class="form-label">Email Address</label>
+          <div class="error-message" role="alert">Please enter a valid email.</div>
+        </div>
+
+        <div class="form-group modal-field">
+          <select id="vol-role" class="form-input" required>
+            <option value="" disabled selected hidden></option>
+            <option value="education">Education Support / Mentoring</option>
+            <option value="skill">Skill Training Incubators</option>
+            <option value="outreach">Community Outreach Aid</option>
+            <option value="admin">Operations & Marketing</option>
+          </select>
+          <label for="vol-role" class="form-label">Area of Interest</label>
+          <div class="error-message" role="alert">Please select an option.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Register Me</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Lightbox Modal -->
+  <dialog id="lightbox-modal" closedby="any" aria-label="Image Preview Gallery">
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Close image preview"><i data-lucide="x"></i></button>
+      <img src="" alt="" class="lightbox-img">
+    </div>
+  </dialog>
+
+  <!-- ==========================================
+       FLOATING CHATBOT WIDGET
+       ========================================== -->
+  <div class="chatbot-widget" id="chatbot">
+    <div class="chat-window glass-card">
+      <div class="chat-header">
+        <div class="chat-bot-avatar">
+          <i data-lucide="bot"></i>
+        </div>
+        <div class="chat-header-info">
+          <span class="chat-bot-name">She Can Guide</span>
+          <span class="chat-bot-status">Online • Instant Support</span>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg bot">
+          Welcome to the She Can Foundation! How can I assist you today? Feel free to click on one of the quick questions below.
+        </div>
+      </div>
+      <div class="chat-quick-replies" id="chat-replies">
+        <!-- Renders dynamically from chatbot.js -->
+      </div>
+    </div>
+    <button class="chatbot-toggle" id="chat-toggle" aria-label="Toggle assistant chatbot" aria-expanded="false" aria-controls="chatbot">
+      <i data-lucide="message-square" class="chat-icon"></i>
+      <i data-lucide="x" class="close-icon"></i>
+    </button>
+  </div>
+
+  <!-- Script Modules -->
+  <script src="js/main.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    // Initialize Lucide Icons globally
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+
+    // World Map Tooltip Hover Logic (requires inline access or global bind)
+    document.addEventListener('DOMContentLoaded', () => {
+      const pins = document.querySelectorAll('.map-pin');
+      const tooltip = document.getElementById('map-tooltip');
+      const mapWrapper = document.querySelector('.map-wrapper');
+
+      if (!pins.length || !tooltip || !mapWrapper) return;
+
+      pins.forEach(pin => {
+        pin.addEventListener('mouseenter', (e) => {
+          const hub = pin.getAttribute('data-hub');
+          const desc = pin.getAttribute('data-desc');
+          const stat = pin.getAttribute('data-stat');
+
+          tooltip.querySelector('.map-tooltip-title').textContent = hub;
+          tooltip.querySelector('.map-tooltip-desc').textContent = desc;
+          tooltip.querySelector('.map-tooltip-stat').textContent = stat;
+
+          tooltip.classList.add('visible');
+        });
+
+        pin.addEventListener('mousemove', (e) => {
+          // Calculate relative mouse coordinates inside the wrapper
+          const rect = mapWrapper.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          tooltip.style.left = `${x}px`;
+          tooltip.style.top = `${y}px`;
+        });
+
+        pin.addEventListener('mouseleave', () => {
+          tooltip.classList.remove('visible');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
